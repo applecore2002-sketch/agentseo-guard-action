@@ -1,0 +1,39 @@
+name: 'AgentSEO Guard Static HTML Audit'
+description: 'Zero-dependency 6-signal static HTML SEO & GEO check for CI/CD. PR annotations, Step Summary, offline only.'
+author: 'LocaFact'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  dir:
+    description: 'Relative directory containing built static HTML files to scan'
+    required: false
+    default: './dist'
+  min-score:
+    description: 'Minimum average score (0-100) required for the check to pass'
+    required: false
+    default: '80'
+  fail-on-error:
+    description: 'Exit with code 1 when any error-level issue is found or score is below min-score'
+    required: false
+    default: 'true'
+  ignore-paths:
+    description: 'Comma- or newline-separated path fragments to skip during scanning'
+    required: false
+    default: '/thank-you/'
+
+outputs:
+  score:
+    description: 'Average audit score (0-100) across checked HTML files'
+  pages-checked:
+    description: 'Total number of HTML files audited after ignore-paths filtering'
+  issues-count:
+    description: 'Total number of error and warning findings across audited files'
+  status:
+    description: 'Overall audit result: pass, fail, skipped, or error'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.mjs'
