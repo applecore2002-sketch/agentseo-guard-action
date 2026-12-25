@@ -1,0 +1,14 @@
+{
+  "name": "agentseo-guard-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency 6-signal static HTML SEO & GEO GitHub Action.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/action.test.mjs"
+  }
+}
